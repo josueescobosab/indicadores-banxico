@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_indicadores_mensuales
+    description: "Indicadores mensuales de Banxico con inflación anual, variación del tipo de cambio, promedio móvil de 3 meses y tasa real ex post. Una fila por mes. La tasa real se aproxima como tasa objetivo menos inflación anual."
+    columns:
+      - name: mes
+        data_tests:
+          - unique
+          - not_null
+      - name: inflacion_anual
+        description: "Variación porcentual del INPC contra el mismo mes del año anterior. NULL en los primeros 12 meses y en meses sin INPC publicado."
+      - name: tasa_real_ex_post
+        description: "Tasa objetivo menos inflación anual, en puntos porcentuales."
