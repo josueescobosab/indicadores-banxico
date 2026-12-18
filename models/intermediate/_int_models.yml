@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_indicadores_mensuales
+    description: "Indicadores de Banxico en frecuencia mensual (promedio de los datos de cada mes), en formato ancho. Una fila por mes. El INPC queda NULL en los meses que el INEGI aún no publica, y el mes en curso es parcial."
+    columns:
+      - name: mes
+        description: "Primer día del mes."
+        data_tests:
+          - unique
+          - not_null
+      - name: tipo_cambio_fix
+        description: "Promedio mensual del tipo de cambio FIX, en pesos por dólar."
+        data_tests:
+          - not_null
+      - name: tasa_objetivo
+        description: "Promedio mensual de la tasa objetivo de Banxico, en porcentaje anual. En meses con cambio de tasa refleja el promedio de los días."
