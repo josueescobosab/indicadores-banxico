@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: banxico
+    description: "Series del Sistema de Información Económica (SIE) de Banxico, descargadas con pipelines/extraer_banxico.py."
+    config:
+      external_location: "read_csv('data/raw/{name}.csv', all_varchar = true)"
+    tables:
+      - name: banxico_series
+        description: "Una fila por serie y fecha: id_serie, indicador, fecha (DD/MM/AAAA) y dato, todo como texto."
