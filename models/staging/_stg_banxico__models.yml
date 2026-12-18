@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_banxico__series
+    description: "Series de Banxico con fecha y valor tipados. Una fila por serie y fecha."
+    columns:
+      - name: id_registro
+        description: "Llave única: id_serie + fecha original."
+        data_tests:
+          - unique
+          - not_null
+      - name: indicador
+        description: "Nombre corto del indicador."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["tipo_cambio_fix", "tiie_28", "tasa_objetivo", "inpc"]
+      - name: fecha
+        description: "Fecha del dato. En el INPC (mensual) corresponde al primer día del mes."
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Valor de la serie: pesos por dólar, porcentaje anual o índice, según el indicador."
+        data_tests:
+          - not_null
