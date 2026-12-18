@@ -212,3 +212,6 @@ logs/
 
 # Excepcion: los seeds de dbt si se versionan
 !seeds/*.csv
+
+# Tablero generado por pipelines/generar_tablero.py
+sitio/

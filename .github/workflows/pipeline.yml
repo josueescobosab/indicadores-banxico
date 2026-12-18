@@ -7,6 +7,11 @@ on:
     - cron: "17 20 * * 1-5"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
@@ -31,3 +36,28 @@ jobs:
 
       - name: Construir y probar el proyecto con dbt
         run: uv run dbt build
+
+      - name: Generar el tablero
+        run: uv run python pipelines/generar_tablero.py
+
+      - name: Subir el tablero
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+
+  publicar:
+    if: github.event_name != 'pull_request'
+    needs: pipeline
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
+        
